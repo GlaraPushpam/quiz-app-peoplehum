@@ -1,0 +1,18 @@
+nav {
+    height: 100px;
+    background-color: #026ec1;
+    div {
+        font-size: 35px;
+        color: #fff;
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        height: inherit;
+        padding-inline: 10px;
+        font-weight: bold;
+    }
+}
+
+main {
+    padding: 20px 10px;
+}

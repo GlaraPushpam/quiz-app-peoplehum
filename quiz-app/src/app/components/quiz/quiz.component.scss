@@ -1,0 +1,138 @@
+.timer {
+    text-align: center;
+    margin-block: 20px;
+
+    .time-left {
+        display: inline-block;
+        margin-inline: 10px;
+        font-size: 20px;
+        animation: linear infinite alternate beat 1s;
+        font-weight: bold;
+    }
+}
+
+@keyframes beat {
+    from {
+        transform: scale(1)
+    }
+
+    to {
+        transform: scale(1.5);
+    }
+}
+
+.quiz-main {
+    width: 50%;
+    margin: 0 auto;
+    box-shadow: 0 0 16px 4px #0000005e;
+    padding: 20px;
+    background: #026ec17d;
+    border-radius: 20px;
+}
+
+.title {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 20px;
+
+    h1 {
+        font-size: 30px;
+        color: #026ec1;
+    }
+
+    p {
+        font-size: 20px;
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: end;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    margin: 0 auto;
+    gap: 5px;
+
+    label {
+        cursor: pointer;
+
+        input {
+            transform: scale(1.3);
+            margin-right: 5px;
+        }
+    }
+}
+
+.count-label {
+    display: flex;
+    gap: 5px;
+    justify-content: end;
+    margin: .5rem;
+
+    .chip {
+        display: inline-block;
+        background-color: rgba(128, 128, 128, 0.597);
+        height: 23px;
+        width: 23px;
+        border-radius: 50%;
+        text-align: center;
+    }
+
+    .success {
+        background-color: green;
+        box-shadow: 0 0 20px green;
+        color: #fff;
+    }
+
+    .failure {
+        background-color: red;
+        box-shadow: 0 0 20px red;
+        color: #fff;
+    }
+}
+
+.snackbar {
+    position: absolute;
+    top: 90vh;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f69b00;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-block: 2rem;
+}
+
+.score-board {
+    height: 80vh;
+    width: 100%;
+    display: grid;
+    place-content: center;
+    gap: 30px;
+    text-align: center;
+
+    h1 {
+        font-size: 40px;
+    }
+
+    p {
+        font-size: 30px;
+    }
+}
+
+@media(max-width: 650px) {
+    .quiz-main {
+        width: 70%;
+    }
+}

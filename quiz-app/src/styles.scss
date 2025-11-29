@@ -1,0 +1,66 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((color: (primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  margin: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.primary-button {
+  padding: .3rem 1rem;
+  color: white;
+  background-color: rgb(30, 119, 76);
+  border: 2px solid rgb(30, 119, 76);
+  cursor: pointer;
+  border: none;
+}
+
+.primary-button:hover {
+  background-color: transparent;
+  color: #000;
+  border: 2px solid rgb(30, 119, 76);
+}
+
+.secondary-button {
+  padding: .3rem 1rem;
+  background-color: transparent;
+  border: 2px solid #026ec1;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  color: white;
+  background-color: #026ec1;
+}
+
+button:disabled {
+  color: gray;
+  border: 2px solid rgb(147, 147, 147);
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+button:disabled:hover {
+  border: 2px solid rgb(147, 147, 147);
+  background-color: transparent;
+  color: gray;
+}

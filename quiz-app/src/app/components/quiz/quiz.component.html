@@ -1,0 +1,47 @@
+@if(!displayScore) {
+<div class="timer">
+    Time Left: <span class="time-left">{{ timer() }}</span> seconds
+</div>
+<div class="quiz-main">
+    <div class="title">
+        <h1>QUESTION</h1>
+        <p class="curr-qn">{{currentQuestion().qn}}</p>
+    </div>
+    <div class="options">
+        @for(option of currentQuestion().options; track option.toString(); let id = $index) {
+        <label>
+            <input type="radio" name="option" [value]="id" (change)="onSelectAnswer(+$event.target.value)"
+                [disabled]="userResponses[qnNo()-1].isSubmitted" [checked]="userResponses[qnNo() - 1].answer === id">
+            {{option}}
+        </label>
+        }
+    </div>
+    <div class="footer">
+        <p class="count-label"><span [ngClass]="{
+      chip: true,
+      success: userResponses[qnNo() - 1].isSubmitted && userResponses[qnNo() - 1].isCorrect,
+      failure: userResponses[qnNo() - 1].isSubmitted && !userResponses[qnNo() - 1].isCorrect
+    }">{{qnNo()}}</span> of <span class="chip">{{quizes.length}}</span></p>
+        <div class="buttons">
+            <button class="primary-button" (click)="submitQuestion()"
+                [disabled]="userResponses[qnNo()-1].isSubmitted">Submit</button>
+            <button class="secondary-button"
+                [disabled]="qnNo() >= quizes.length || !userResponses[qnNo() - 1].isSubmitted"
+                (click)="updateQnNumber()">Next</button>
+        </div>
+    </div>
+    <div class="instant-review">
+        @if(userResponses[qnNo() - 1].isSubmitted){
+        <p>{{userResponses[qnNo() - 1].isCorrect ? 'Correct!' : 'Incorrect:('}}</p>
+        }
+        <p style="display: flex; justify-content: end;">{{"Your Total Score: " + score}}</p>
+    </div>
+</div>
+} @else {
+<div class="score-board">
+    <h1 class="score-title">Your score is</h1>
+    <p class="score">{{score}}</p>
+
+    <button class="primary-button" (click)="restartQuiz()">Reset Quiz</button>
+</div>
+}
